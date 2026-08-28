@@ -79,12 +79,25 @@
 
 ---
 
-### 📈 GitHub Activity & Commit Graph
+### 📈 GitHub Activity 
 
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=abhicodesnow&show_icons=true&theme=tokyonight&hide_border=true&title_color=38B2AC&v=1" alt="Abhinav's GitHub Stats" />
-  
-  <br><br>
-  
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=abhicodesnow&bg_color=1a1b27&color=38B2AC&line=38B2AC&point=ffffff&area=true&hide_border=true&v=1" alt="Abhinav's Contribution Graph" />
-</div>
+<p align="center"> <a href="https://github.com/abhicodesnow"> <img height="160em" src="https://github-readme-stats-drab-delta.vercel.app/api?username=abhicodesnow&count_private=true&show_icons=true&include_all_commits=true&theme=calm" /> </a> 
+   <!-- <a href="https://github.com/abhicodesnow"> <img height="160em" src="https://github-readme-stats-drab-delta.vercel.app/api/top-langs/?username=abhicodesnow&hide=TeX&layout=compact&theme=calm" /> </a> -->
+</p>
+
+
+
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="https://raw.githubusercontent.com/platane/snk/output/github-contribution-grid-snake-dark.svg"
+  />
+  <source
+    media="(prefers-color-scheme: light)"
+    srcset="https://raw.githubusercontent.com/platane/snk/output/github-contribution-grid-snake.svg"
+  />
+  <img
+    alt="github contribution grid snake animation"
+    src="https://raw.githubusercontent.com/platane/snk/output/github-contribution-grid-snake.svg"
+  />
+</picture>

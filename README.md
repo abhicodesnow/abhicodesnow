@@ -82,9 +82,9 @@
 ### 📈 GitHub Activity & Commit Graph
 
 <div align="center">
-
-[![Abhinav's GitHub Stats](https://github-readme-stats.vercel.app/api?username=abhicodesnow&show_icons=true&theme=tokyonight&hide_border=true&title_color=38B2AC)](https://github.com/abhicodesnow)
-<br><br>
-[![Abhinav's Contribution Graph](https://github-readme-activity-graph.vercel.app/graph?username=abhicodesnow&bg_color=1a1b27&color=38B2AC&line=38B2AC&point=ffffff&area=true&hide_border=true)](https://github.com/abhicodesnow)
-
+  <img src="https://github-readme-stats.vercel.app/api?username=abhicodesnow&show_icons=true&theme=tokyonight&hide_border=true&title_color=38B2AC&v=1" alt="Abhinav's GitHub Stats" />
+  
+  <br><br>
+  
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=abhicodesnow&bg_color=1a1b27&color=38B2AC&line=38B2AC&point=ffffff&area=true&hide_border=true&v=1" alt="Abhinav's Contribution Graph" />
 </div>

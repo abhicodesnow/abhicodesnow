@@ -26,7 +26,6 @@
 - 🎓 **B.Tech Undergraduate** exploring the intersections of software engineering and scalable architecture.
 - ⚡ **Algorithmic Problem Solver:** Grinding C++ competitive programming across Codeforces and LeetCode.
 - 🚀 **Currently Building:** PresentAI and robust containerized backend systems.
-- 🎌 **Beyond Code:** Prepping for the JLPT N3 and keeping an eye on tech opportunities in Japan.
 - 📫 **Reach me at:** [abhinavjha150@gmaill.com](mailto:abhinavjha150@gmaill.com)
 
 ---

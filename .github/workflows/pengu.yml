@@ -1,0 +1,26 @@
+name: pengu
+on:
+  schedule: [{ cron: '17 */2 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: pengu
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 pengu/test.py
+      - run: python3 pengu/draw.py out
+        env:
+          PENGU_PLACE: ${{ secrets.PENGU_PLACE }}
+      - name: Publish on the output branch, always as its only commit
+        run: |
+          cd out
+          git init -q -b output
+          git add pengu.svg
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'pengu'
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -qf "${REMOTE:-https://github.com/$GITHUB_REPOSITORY}" output
+        env:
+          TOKEN: ${{ github.token }}

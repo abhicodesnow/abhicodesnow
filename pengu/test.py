@@ -6,5 +6,5 @@ plain = draw.plain_sky()
 xml.dom.minidom.parseString(draw.draw(plain))
 for kind, much, words in {*draw.CODES.values()}:
     for hours in range(0, 24, 3):
-        xml.dom.minidom.parseString(draw.draw({**plain, 'kind': kind, 'much': much, 'words': words, 'warm': 14, 'cover': .8}, time.time() + hours * 3600))
+        xml.dom.minidom.parseString(draw.draw({**plain, 'kind': kind, 'much': much, 'words': words, 'cover': .8}, time.time() + hours * 3600))
 print('ok')

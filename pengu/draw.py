@@ -43,14 +43,14 @@ CODES = {0: ('clear', 0, 'clear sky'), 1: ('clear', 0, 'mostly clear'), 2: ('clo
 # ---- the sky ----
 def weather():
     lat, lon = (round(float(x), 1) for x in os.environ['PENGU_PLACE'].split(','))
-    url = f'https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m&daily=sunrise,sunset&timezone=auto&timeformat=unixtime&forecast_days=1'
+    url = f'https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current=weather_code,cloud_cover,wind_speed_10m&daily=sunrise,sunset&timezone=auto&timeformat=unixtime&forecast_days=1'
     with urllib.request.urlopen(url, timeout=25) as answer: r = json.load(answer)
     c = r['current']
-    kind, much, words = CODES.get(c['weather_code'], ('clouds', 0, 'cloudy')); return dict(kind=kind, much=much, words=words, warm=c['temperature_2m'], cover=c['cloud_cover'] / 100, wind=c['wind_speed_10m'], up=r['daily']['sunrise'][0], down=r['daily']['sunset'][0])
+    kind, much, words = CODES.get(c['weather_code'], ('clouds', 0, 'cloudy')); return dict(kind=kind, much=much, words=words, cover=c['cloud_cover'] / 100, wind=c['wind_speed_10m'], up=r['daily']['sunrise'][0], down=r['daily']['sunset'][0])
 
 def plain_sky():
     morning = datetime.now(HOME).replace(hour=6, minute=30, second=0).timestamp()
-    return dict(kind='clear', much=0, words='', warm=None, cover=.2, wind=5, up=morning, down=morning + 11 * 3600)
+    return dict(kind='clear', much=0, words='', cover=.2, wind=5, up=morning, down=morning + 11 * 3600)
 
 # ---- the picture ----
 def blend(a, b, k): return '#' + ''.join(f'{round(int(a[i:i + 2], 16) * (1 - k) + int(b[i:i + 2], 16) * k):02x}' for i in (1, 3, 5))
@@ -134,14 +134,13 @@ def draw(sky, now=None):
             fall = (.75 if wet else 6) + part * (.25 if wet else 3); body.append(f'<g class="{move(f"fall{part}", f"from{{transform:translateY(-{GROUND}px)}}to{{transform:translateY(0)}}", f"{fall}s linear infinite")}">{squares(drops)}{squares({(x, y + GROUND): c for (x, y), c in drops.items()})}</g>')
         body.append(squares({k: (blend(c, '#1c2444', .35) if night else c) for k, c in snow.items() if k[1] > GROUND + 1}))
     words = 'zzz… it’s late here' if asleep else 'Hello, world!'; bx, by = (left + (31 if wet else 24)) * PX, (base + 1) * PX; wide = 26 + len(words) * 10.2
-    outside = f'{sky["warm"]:.0f}°C, {sky["words"]}' if sky['warm'] is not None else ''; full, high = W * PX, H * PX
-    title = f'pengu, a pixel penguin, {"asleep" if asleep else "waving"} in the snow' + (f'. Outside: {outside}' if outside else '')
+    full, high = W * PX, H * PX
+    title = f'pengu, a pixel penguin, {"asleep" if asleep else "waving"} in the snow' + (f'. Outside: {sky["words"]}' if sky['words'] else '')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {full} {high}" width="{full}" height="{high}" role="img" aria-labelledby="t"><title id="t">{title}</title>
-<style>text{{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}}.sky{{font-size:16px;font-weight:700}}.say{{font-size:17px;font-weight:700;fill:#1c1f2a}}{"".join(style)}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
+<style>text{{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}}.say{{font-size:17px;font-weight:700;fill:#1c1f2a}}{"".join(style)}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
 <clipPath id="card"><rect width="{full}" height="{high}" rx="14"/></clipPath><clipPath id="scene"><rect width="{W}" height="{H}"/></clipPath>
 <g clip-path="url(#card)"><rect width="{full}" height="{high}" fill="#151821"/><g transform="scale({PX})" clip-path="url(#scene)" shape-rendering="crispEdges">{"".join(body)}</g>
-<path d="M{bx + 8} {by}h{wide - 16:.0f}v5h5v5h3v22h-3v5h-5v5h-{wide - 16:.0f}v-5h-5v-5h-3v-5h-10v-5h5v-5h5v-7h3v-5h5z" fill="#f7ecdc"/><text x="{bx + 13}" y="{by + 27}" class="say">{words}</text>
-{f'<text x="{full - 18}" y="28" text-anchor="end" class="sky" fill="#fff" stroke="#151821" stroke-width="3" paint-order="stroke">{outside}</text>' if outside else ''}</g></svg>
+<path d="M{bx + 8} {by}h{wide - 16:.0f}v5h5v5h3v22h-3v5h-5v5h-{wide - 16:.0f}v-5h-5v-5h-3v-5h-10v-5h5v-5h5v-7h3v-5h5z" fill="#f7ecdc"/><text x="{bx + 13}" y="{by + 27}" class="say">{words}</text></g></svg>
 '''
 
 def main():

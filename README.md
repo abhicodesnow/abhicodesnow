@@ -1,19 +1,5 @@
 <div align="center">
-<pre>
-   |    |    |    |    |    |    |    |    |    |
-   1    0    1    0    1    0    1    0    1    0
-   |    |    |    |    |    |    |    |    |    |
-   0    1    0   .-----------.    0    1    0   1
-   |    |    |   |   >_      |    |    |    |   |
-   1    0    1   |   Hello   |    1    0    1   0
-   |    |    |   |   WORLD.  |    |    |    |   |
-   0    1    0   '-----------'    0    1    0   1
-   |    |    |  / /:::::::::\ \   |    |    |   |
-   1    0    1 / /:::::::::::\ \  1    0    1   0
-   |    |    | \ \:::::::::::/ /  |    |    |   |
-   0    1    0  '-------------'   0    1    0   1
-   |    |    |    |    |    |    |    |    |    |
-</pre>
+<a href="https://codeforces.com/profile/abhicodesnow"><img width="100%" alt="pengu, a pixel penguin, says hello from the snow, under the real sky of where I live" src="https://raw.githubusercontent.com/abhicodesnow/abhicodesnow/output/pengu.svg" /></a>
 
 <h1>Hi 👋, I'm Abhinav kumar Jha</h1>
 <h3>Full-Stack Developer | Competitive Programmer | AI/ML Enthusiast</h3>
